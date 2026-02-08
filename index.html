@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Pribadi - Dark Aesthetic</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Orbitron:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-bg: #0a0a0f;
+            --dark-card: #111118;
+            --dark-border: #22222e;
+            --accent-primary: #8a2be2;
+            --accent-secondary: #00d4ff;
+            --accent-tertiary: #ff00ff;
+            --accent-green: #00ff88;
+            --text-primary: #f0f0f0;
+            --text-secondary: #b0b0c0;
+            --shadow-glow: 0 0 30px rgba(138, 43, 226, 0.4);
+            --shadow-glow-blue: 0 0 30px rgba(0, 212, 255, 0.4);
+            --shadow-glow-pink: 0 0 30px rgba(255, 0, 255, 0.4);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0a0a0f;
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Animated Background Grid */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(90deg, transparent 0%, rgba(138, 43, 226, 0.03) 50%, transparent 100%),
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(138, 43, 226, 0.03) 2px, rgba(138, 43, 226, 0.03) 4px);
+            background-size: 100% 100%, 50px 50px;
+            animation: gridMove 20s linear infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        /* Glowing Orbs Background */
+        .bg-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.15;
+            z-index: 0;
+            pointer-events: none;
+            animation: orbFloat 15s ease-in-out infinite;
+        }
+        
+        .orb-1 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--accent-primary), transparent);
+            top: -10%;
+            left: -10%;
+            animation-delay: 0s;
+        }
+        
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--accent-secondary), transparent);
+            bottom: -10%;
+            right: -10%;
+            animation-delay: 5s;
+        }
+        
+        .orb-3 {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, var(--accent-tertiary), transparent);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: 10s;
+        }
+        
+        /* Particle System */
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Animations */
+        @keyframes gridMove {
+            0% { background-position: 0 0, 0 0; }
+            100% { background-position: 0 100px, 0 50px; }
+        }
+        
+        @keyframes orbFloat {
+            0%, 100% { 
+                transform: translate(0, 0) scale(1);
+                opacity: 0.15;
+            }
+            33% { 
+                transform: translate(50px, -50px) scale(1.1);
+                opacity: 0.2;
+            }
+            66% { 
+                transform: translate(-50px, 50px) scale(0.9);
+                opacity: 0.1;
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-80px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(80px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes glowPulse {
+            0%, 100% { 
+                box-shadow: 
+                    0 0 20px rgba(138, 43, 226, 0.3),
+                    0 0 40px rgba(138, 43, 226, 0.2),
+                    inset 0 0 20px rgba(138, 43, 226, 0.1);
+            }
+            50% { 
+                box-shadow: 
+                    0 0 30px rgba(138, 43, 226, 0.6),
+                    0 0 60px rgba(138, 43, 226, 0.4),
+                    0 0 90px rgba(0, 212, 255, 0.3),
+                    inset 0 0 30px rgba(138, 43, 226, 0.2);
+            }
+        }
+        
+        @keyframes textGlow {
+            0%, 100% {
+                text-shadow: 
+                    0 0 10px rgba(138, 43, 226, 0.5),
+                    0 0 20px rgba(138, 43, 226, 0.3);
+            }
+            50% {
+                text-shadow: 
+                    0 0 20px rgba(138, 43, 226, 0.8),
+                    0 0 40px rgba(0, 212, 255, 0.5),
+                    0 0 60px rgba(255, 0, 255, 0.3);
+            }
+        }
+        
+        @keyframes borderGlow {
+            0%, 100% {
+                border-color: rgba(138, 43, 226, 0.5);
+                box-shadow: 0 0 15px rgba(138, 43, 226, 0.3);
+            }
+            50% {
+                border-color: rgba(0, 212, 255, 0.8);
+                box-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        /* Header Styles */
+        header {
+            padding: 120px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .profile-header {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            animation: fadeInDown 1.2s ease-out;
+        }
+        
+        .profile-img-container {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            margin: 0 auto 50px;
+            border-radius: 50%;
+            overflow: visible;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .profile-img-wrapper {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid transparent;
+            background: linear-gradient(var(--dark-card), var(--dark-card)) padding-box,
+                        linear-gradient(135deg, var(--accent-primary), var(--accent-secondary), var(--accent-tertiary)) border-box;
+            position: relative;
+            animation: glowPulse 3s ease-in-out infinite;
+            transition: transform 0.5s ease;
+        }
+        
+        .profile-img-container:hover .profile-img-wrapper {
+            transform: scale(1.08);
+            animation: glowPulse 1.5s ease-in-out infinite;
+        }
+        
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        
+        .profile-img-container:hover .profile-img {
+            transform: scale(1.15) rotate(5deg);
+        }
+        
+        /* Rotating Ring Around Profile */
+        .profile-ring {
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            right: -15px;
+            bottom: -15px;
+            border: 2px solid transparent;
+            border-top-color: var(--accent-primary);
+            border-right-color: var(--accent-secondary);
+            border-radius: 50%;
+            animation: rotate 8s linear infinite;
+            opacity: 0.6;
+        }
+        
+        .profile-ring-2 {
+            position: absolute;
+            top: -25px;
+            left: -25px;
+            right: -25px;
+            bottom: -25px;
+            border: 2px dashed transparent;
+            border-bottom-color: var(--accent-tertiary);
+            border-left-color: var(--accent-green);
+            border-radius: 50%;
+            animation: rotate 12s linear infinite reverse;
+            opacity: 0.4;
+        }
+        
+        .profile-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary), var(--accent-tertiary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            display: inline-block;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            animation: textGlow 3s ease-in-out infinite;
+        }
+        
+        .profile-name::before {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: blur(15px);
+            opacity: 0.7;
+        }
+        
+        .profile-title {
+            font-size: 1.4rem;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            animation: fadeInUp 1.5s ease-out;
+        }
+        
+        /* Section Styles */
+        section {
+            margin-bottom: 100px;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out forwards;
+        }
+        
+        section:nth-child(2) { animation-delay: 0.2s; }
+        section:nth-child(3) { animation-delay: 0.4s; }
+        section:nth-child(4) { animation-delay: 0.6s; }
+        section:nth-child(5) { animation-delay: 0.8s; }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-header::after {
+            content: '';
+            flex: 1;
+            height: 3px;
+            margin-left: 25px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary), transparent);
+            border-radius: 10px;
+        }
+        
+        .section-icon {
+            font-size: 2.2rem;
+            margin-right: 20px;
+            background: linear-gradient(135deg, var(--accent-secondary), var(--accent-tertiary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-secondary), var(--accent-tertiary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+        }
+        
+        /* Info Cards */
+        .identity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        
+        .info-card {
+            background: rgba(17, 17, 24, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 2px solid rgba(138, 43, 226, 0.2);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(138, 43, 226, 0.2), transparent);
+            transition: left 0.8s ease;
+        }
+        
+        .info-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(138, 43, 226, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: var(--accent-primary);
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.4),
+                0 0 40px rgba(138, 43, 226, 0.4),
+                inset 0 0 20px rgba(138, 43, 226, 0.1);
+        }
+        
+        .info-card:hover::before {
+            left: 100%;
+        }
+        
+        .info-card:hover::after {
+            opacity: 1;
+        }
+        
+        .info-label {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            color: var(--accent-secondary);
+            font-size: 1.05rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        
+        .info-label i {
+            margin-right: 12px;
+            font-size: 1.4rem;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .info-value {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            padding-left: 32px;
+        }
+        
+        /* Gallery Styles - Updated for Aspect Ratios */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 35px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid rgba(138, 43, 226, 0.2);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            background: var(--dark-card);
+            /* Default aspect ratio, will be overridden by specific classes */
+            aspect-ratio: 3/4;
+            height: auto;
+        }
+        
+        /* Aspect Ratio Classes */
+        .aspect-16-9 { aspect-ratio: 16/9; }
+        .aspect-4-3 { aspect-ratio: 4/3; }
+        .aspect-1-1 { aspect-ratio: 1/1; }
+        .aspect-3-4 { aspect-ratio: 3/4; }
+        .aspect-9-16 { aspect-ratio: 9/16; }
+        .aspect-portrait { aspect-ratio: 3/4; }
+        .aspect-landscape { aspect-ratio: 16/9; }
+        .aspect-square { aspect-ratio: 1/1; }
+        
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.4), rgba(0, 212, 255, 0.4));
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: 1;
+            mix-blend-mode: overlay;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-20px) scale(1.03);
+            border-color: var(--accent-secondary);
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.5),
+                0 0 50px rgba(0, 212, 255, 0.4),
+                inset 0 0 30px rgba(138, 43, 226, 0.2);
+        }
+        
+        .gallery-item:hover::before {
+            opacity: 0.3;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            display: block;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.2);
+        }
+        
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 25px;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.95), transparent);
+            transform: translateY(100%);
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 2;
+        }
+        
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+        
+        .gallery-caption h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            background: linear-gradient(90deg, var(--accent-secondary), var(--accent-green));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .gallery-caption p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+        
+        /* Social Cards */
+        .social-section {
+            text-align: center;
+        }
+        
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .social-card {
+            background: rgba(17, 17, 24, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 50px 35px;
+            border: 2px solid rgba(138, 43, 226, 0.2);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .social-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary), var(--accent-tertiary));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.6s ease;
+        }
+        
+        .social-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .social-card:hover {
+            transform: translateY(-20px) scale(1.05);
+            border-color: var(--accent-primary);
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.5),
+                0 0 60px rgba(138, 43, 226, 0.5),
+                inset 0 0 30px rgba(138, 43, 226, 0.2);
+        }
+        
+        .social-icon {
+            font-size: 4.5rem;
+            margin-bottom: 25px;
+            display: inline-block;
+            transition: all 0.6s ease;
+        }
+        
+        .social-card:hover .social-icon {
+            transform: scale(1.3) rotateY(360deg);
+        }
+        
+        .facebook-card .social-icon {
+            color: #1877F2;
+            filter: drop-shadow(0 0 20px rgba(24, 119, 242, 0.6));
+        }
+        
+        .instagram-card .social-icon {
+            background: linear-gradient(45deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 0 15px rgba(195, 42, 163, 0.6));
+        }
+        
+        .whatsapp-card .social-icon {
+            color: #25D366;
+            filter: drop-shadow(0 0 20px rgba(37, 211, 102, 0.6));
+        }
+        
+        .social-name {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-family: 'Orbitron', sans-serif;
+            background: linear-gradient(135deg, var(--text-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .social-username {
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+        }
+        
+        .social-link {
+            display: inline-block;
+            padding: 15px 40px;
+            background: transparent;
+            border: 3px solid var(--accent-primary);
+            color: var(--accent-primary);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            text-transform: uppercase;
+        }
+        
+        .social-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            transition: width 0.5s ease;
+            z-index: -1;
+        }
+        
+        .social-link:hover::before {
+            width: 100%;
+        }
+        
+        .social-link:hover {
+            color: white;
+            border-color: var(--accent-secondary);
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(138, 43, 226, 0.5);
+        }
+        
+        /* Footer */
+        footer {
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(10px);
+            border-top: 2px solid rgba(138, 43, 226, 0.3);
+            padding: 50px 0;
+            text-align: center;
+            margin-top: 100px;
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .copyright {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin: 15px 0;
+        }
+        
+        .copyright i {
+            color: var(--accent-tertiary);
+            animation: float 2s ease-in-out infinite;
+        }
+        
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary), var(--accent-tertiary));
+            z-index: 9999;
+            transition: width 0.1s ease;
+            box-shadow: 0 0 20px rgba(138, 43, 226, 0.6);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .container {
+                padding: 0 25px;
+            }
+            
+            .profile-name {
+                font-size: 3.5rem;
+            }
+            
+            .identity-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+            
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+            
+            header {
+                padding: 80px 0 50px;
+            }
+            
+            .profile-img-container {
+                width: 220px;
+                height: 220px;
+                margin-bottom: 40px;
+            }
+            
+            .profile-name {
+                font-size: 2.8rem;
+                letter-spacing: 2px;
+            }
+            
+            .profile-title {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .section-icon {
+                font-size: 1.8rem;
+            }
+            
+            .identity-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 25px;
+            }
+            
+            .social-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+            
+            section {
+                margin-bottom: 70px;
+            }
+            
+            .gallery-caption {
+                padding: 20px;
+            }
+            
+            .gallery-caption h3 {
+                font-size: 1.3rem;
+            }
+            
+            .gallery-caption p {
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            header {
+                padding: 60px 0 40px;
+            }
+            
+            .profile-img-container {
+                width: 180px;
+                height: 180px;
+                margin-bottom: 30px;
+            }
+            
+            .profile-name {
+                font-size: 2.2rem;
+                letter-spacing: 1px;
+            }
+            
+            .profile-title {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+            
+            .info-card {
+                padding: 25px;
+            }
+            
+            .info-label {
+                font-size: 0.95rem;
+            }
+            
+            .info-value {
+                font-size: 1.2rem;
+            }
+            
+            .gallery {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .social-card {
+                padding: 40px 25px;
+            }
+            
+            .social-icon {
+                font-size: 3.5rem;
+            }
+            
+            .social-name {
+                font-size: 1.6rem;
+            }
+            
+            .gallery-caption {
+                padding: 15px;
+            }
+            
+            .gallery-caption h3 {
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (orientation: landscape) and (max-height: 600px) {
+            header {
+                padding: 40px 0 30px;
+            }
+            
+            .profile-img-container {
+                width: 150px;
+                height: 150px;
+                margin-bottom: 20px;
+            }
+            
+            .profile-name {
+                font-size: 2rem;
+                margin-bottom: 15px;
+            }
+            
+            .profile-title {
+                font-size: 0.9rem;
+                margin-bottom: 20px;
+            }
+            
+            section {
+                margin-bottom: 50px;
+            }
+            
+            .section-header {
+                margin-bottom: 30px;
+            }
+        }
+        
+        /* Animation Classes */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-80px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .slide-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .slide-in-right {
+            opacity: 0;
+            transform: translateX(80px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .slide-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .scale-in {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .scale-in.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-indicator" id="scrollIndicator"></div>
+    
+    <!-- Background Orbs -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+    
+    <!-- Particles Container -->
+    <div class="particles-container" id="particlesContainer"></div>
+    
+    <div class="container">
+        <header>
+            <div class="profile-header">
+                <div class="profile-img-container">
+                    <div class="profile-ring"></div>
+                    <div class="profile-ring-2"></div>
+                    <div class="profile-img-wrapper">
+                        <img src="WhatsApp Image 2026-02-07 at 12.45.06 (1).jpeg" alt="Foto Profil" class="profile-img">
+                    </div>
+                </div>
+                <h1 class="profile-name" data-text="Akbar Bagus Wijaya">Akbar Bagus Wijaya</h1>
+                <p class="profile-title">Hidup ini butuh proses bukan protes</p>
+            </div>
+        </header>
+        
+        <main>
+            <section id="identitas" class="animate-on-scroll">
+                <div class="section-header">
+                    <i class="fas fa-id-card section-icon"></i>
+                    <h2 class="section-title">Identitas Diri</h2>
+                </div>
+                
+                <div class="identity-grid">
+                    <div class="info-card scale-in">
+                        <div class="info-label"><i class="fas fa-user"></i> Nama Lengkap</div>
+                        <div class="info-value">Akbar Bagus Wijaya</div>
+                    </div>
+                    
+                    <div class="info-card scale-in" style="transition-delay: 0.1s;">
+                        <div class="info-label"><i class="fas fa-signature"></i> Nama Panggilan</div>
+                        <div class="info-value">Abay</div>
+                    </div>
+                    
+                    <div class="info-card scale-in" style="transition-delay: 0.2s;">
+                        <div class="info-label"><i class="fas fa-birthday-cake"></i> Tanggal Lahir</div>
+                        <div class="info-value">14 Maret 2009</div>
+                    </div>
+                    
+                    <div class="info-card scale-in" style="transition-delay: 0.3s;">
+                        <div class="info-label"><i class="fas fa-map-marker-alt"></i> Tempat Lahir</div>
+                        <div class="info-value">Bekasi, Jawa Barat, Indonesia</div>
+                    </div>
+                    
+                    <div class="info-card scale-in" style="transition-delay: 0.4s;">
+                        <div class="info-label"><i class="fas fa-venus-mars"></i> Jenis Kelamin</div>
+                        <div class="info-value">Laki-laki</div>
+                    </div>
+                    
+                    <div class="info-card scale-in" style="transition-delay: 0.5s;">
+                        <div class="info-label"><i class="fas fa-pray"></i> Agama</div>
+                        <div class="info-value">Islam</div>
+                    </div>
+                    
+                    <div class="info-card scale-in" style="transition-delay: 0.6s;">
+                        <div class="info-label"><i class="fab fa-whatsapp"></i> WhatsApp</div>
+                        <div class="info-value">+62 831 3676 1489</div>
+                    </div>
+                    
+                    <div class="info-card scale-in" style="transition-delay: 0.7s;">
+                        <div class="info-label"><i class="fab fa-facebook"></i> Facebook</div>
+                        <div class="info-value">Akr Archive</div>
+                    </div>
+                    
+                    <div class="info-card scale-in" style="transition-delay: 0.8s;">
+                        <div class="info-label"><i class="fab fa-instagram"></i> Instagram</div>
+                        <div class="info-value">protection_hayase_yuuka</div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="foto-orang" class="animate-on-scroll">
+                <div class="section-header">
+                    <i class="fas fa-images section-icon"></i>
+                    <h2 class="section-title">Galeri Pribadi</h2>
+                </div>
+                
+                <div class="gallery">
+                    <!-- Foto 1: Biasanya portrait (3:4) -->
+                    <div class="gallery-item aspect-3-4 slide-in-left">
+                        <img src="WhatsApp Image 2026-02-07 at 12.45.08.jpeg" alt="Foto 1">
+                        <div class="gallery-caption">
+                            <h3>Gabut Dirumah</h3>
+                        </div>
+                    </div>
+                    
+                    <!-- Foto 2: Biasanya portrait (3:4) -->
+                    <div class="gallery-item aspect-3-4 scale-in">
+                        <img src="1.jpeg" alt="Foto 2">
+                        <div class="gallery-caption">
+                            <h3>Bersama Hatsune Miku</h3>
+                        </div>
+                    </div>
+                    
+                    <!-- Foto 3: Biasanya portrait (3:4) -->
+                    <div class="gallery-item aspect-3-4 slide-in-right">
+                        <img src="2.jpeg" alt="Foto 3">
+                        <div class="gallery-caption">
+                            <h3>Bersama Hayase Yuuka</h3>
+                        </div>
+                    </div>
+                    
+                    <!-- Foto 4: Biasanya portrait (3:4) -->
+                    <div class="gallery-item aspect-3-4 slide-in-left">
+                        <img src="3.jpeg" alt="Foto 4">
+                        <div class="gallery-caption">
+                            <h3>Bersama Misaki Mei</h3>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="foto-anime" class="animate-on-scroll">
+                <div class="section-header">
+                    <i class="fas fa-gamepad section-icon"></i>
+                    <h2 class="section-title">Dunia Anime</h2>
+                </div>
+                
+                <div class="gallery">
+                    <!-- Anime 1: Biasanya landscape (16:9) -->
+                    <div class="gallery-item aspect-16-9 scale-in">
+                        <img src="WhatsApp Image 2026-02-07 at 12.54.29.jpeg" alt="Anime 1">
+                        <div class="gallery-caption">
+                            <h3>Hayase Yuuka</h3>
+                            <p>Sedang Selfi</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Anime 2: Biasanya portrait (3:4) atau landscape tergantung -->
+                    <div class="gallery-item aspect-portrait slide-in-right">
+                        <img src="WhatsApp Image 2026-02-07 at 12.54.30 (1).jpeg" alt="Anime 2">
+                        <div class="gallery-caption">
+                            <h3>Hayase Yuuka</h3>
+                            <p>Sedang Olahraga</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Anime 3: Biasanya landscape (16:9) -->
+                    <div class="gallery-item aspect-16-9 scale-in">
+                        <img src="WhatsApp Image 2026-02-07 at 12.54.30 (2).jpeg" alt="Anime 3">
+                        <div class="gallery-caption">
+                            <h3>Hayase Yuuka</h3>
+                            <p>Sedang Jalan jalan</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Anime 4: Biasanya landscape (16:9) -->
+                    <div class="gallery-item aspect-landscape slide-in-left">
+                        <img src="WhatsApp Image 2026-02-07 at 12.54.30.jpeg" alt="Anime 4">
+                        <div class="gallery-caption">
+                            <h3>Hayase Yuuka</h3>
+                            <p>Bersantai di Sore Hari</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="media-sosial" class="animate-on-scroll social-section">
+                <div class="section-header">
+                    <i class="fas fa-share-alt section-icon"></i>
+                    <h2 class="section-title">Temukan Saya</h2>
+                </div>
+                
+                <div class="social-grid">
+                    <div class="social-card facebook-card scale-in">
+                        <div class="social-icon"><i class="fab fa-facebook"></i></div>
+                        <h3 class="social-name">Facebook</h3>
+                        <p class="social-username">Akr Archive</p>
+                        <a href="https://www.facebook.com/share/1GSG7yP7uW/" target="_blank" class="social-link">Kunjungi</a>
+                    </div>
+                    
+                    <div class="social-card instagram-card scale-in" style="transition-delay: 0.2s;">
+                        <div class="social-icon"><i class="fab fa-instagram"></i></div>
+                        <h3 class="social-name">Instagram</h3>
+                        <p class="social-username">@protection_hayase_yuuka</p>
+                        <a href="https://www.instagram.com/protection_hayase_yuuka?igsh=YWFidTc4aHkwdHRh" target="_blank" class="social-link">Follow</a>
+                    </div>
+                    
+                    <div class="social-card whatsapp-card scale-in" style="transition-delay: 0.4s;">
+                        <div class="social-icon"><i class="fab fa-whatsapp"></i></div>
+                        <h3 class="social-name">WhatsApp</h3>
+                        <p class="social-username">+62 831 3676 1489</p>
+                        <a href="https://wa.me/+6283136761489" target="_blank" class="social-link">Chat</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <div class="footer-content">
+                <p class="copyright">&copy; 2024 Akbar Bagus Wijaya. Semua hak dilindungi.</p>
+                <p class="copyright">Dibuat dengan <i class="fas fa-heart"></i> dan kreativitas</p>
+            </div>
+        </footer>
+    </div>
+    
+    <script>
+        // Particle System
+        function createParticles() {
+            const container = document.getElementById('particlesContainer');
+            const particleCount = window.innerWidth < 768 ? 20 : 40;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                const size = Math.random() * 4 + 2;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                const colors = ['#8a2be2', '#00d4ff', '#ff00ff', '#00ff88'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.background = color;
+                particle.style.boxShadow = `0 0 ${size * 3}px ${color}`;
+                
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                const duration = Math.random() * 20 + 15;
+                const delay = Math.random() * 5;
+                
+                particle.style.animation = `float ${duration}s ${delay}s infinite ease-in-out`;
+                particle.style.opacity = Math.random() * 0.5 + 0.3;
+                
+                container.appendChild(particle);
+            }
+        }
+        
+        // Auto-detect aspect ratio for images
+        function detectAspectRatios() {
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            
+            galleryItems.forEach(item => {
+                const img = item.querySelector('img');
+                if (img.complete) {
+                    setAspectRatio(item, img);
+                } else {
+                    img.addEventListener('load', function() {
+                        setAspectRatio(item, this);
+                    });
+                }
+            });
+        }
+        
+        function setAspectRatio(container, img) {
+            const width = img.naturalWidth;
+            const height = img.naturalHeight;
+            
+            // Remove existing aspect ratio classes
+            container.classList.remove('aspect-16-9', 'aspect-4-3', 'aspect-1-1', 'aspect-3-4', 'aspect-9-16', 'aspect-portrait', 'aspect-landscape', 'aspect-square');
+            
+            // Calculate aspect ratio
+            const aspectRatio = width / height;
+            
+            // Set appropriate class based on aspect ratio
+            if (Math.abs(aspectRatio - 16/9) < 0.1) {
+                container.classList.add('aspect-16-9');
+            } else if (Math.abs(aspectRatio - 4/3) < 0.1) {
+                container.classList.add('aspect-4-3');
+            } else if (Math.abs(aspectRatio - 1) < 0.1) {
+                container.classList.add('aspect-1-1');
+            } else if (Math.abs(aspectRatio - 3/4) < 0.1) {
+                container.classList.add('aspect-3-4');
+            } else if (Math.abs(aspectRatio - 9/16) < 0.1) {
+                container.classList.add('aspect-9-16');
+            } else if (aspectRatio > 1) {
+                container.classList.add('aspect-landscape');
+            } else {
+                container.classList.add('aspect-portrait');
+            }
+        }
+        
+        // Scroll Progress
+        function updateScrollProgress() {
+            const scrollIndicator = document.getElementById('scrollIndicator');
+            const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrolled = (window.scrollY / scrollHeight) * 100;
+            scrollIndicator.style.width = `${scrolled}%`;
+        }
+        
+        // Scroll Animations
+        function handleScrollAnimations() {
+            const elements = document.querySelectorAll('.animate-on-scroll, .scale-in, .slide-in-left, .slide-in-right');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 100;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+        
+        // Parallax Effect
+        function parallaxEffect() {
+            const scrollY = window.scrollY;
+            const orbs = document.querySelectorAll('.bg-orb');
+            
+            orbs.forEach((orb, index) => {
+                const speed = (index + 1) * 0.3;
+                orb.style.transform = `translateY(${scrollY * speed}px)`;
+            });
+        }
+        
+        // Smooth Scroll for Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            handleScrollAnimations();
+            updateScrollProgress();
+            detectAspectRatios();
+            
+            // Scroll Events
+            let ticking = false;
+            window.addEventListener('scroll', function() {
+                if (!ticking) {
+                    window.requestAnimationFrame(function() {
+                        handleScrollAnimations();
+                        updateScrollProgress();
+                        parallaxEffect();
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            });
+            
+            // Resize Event
+            let resizeTimer;
+            window.addEventListener('resize', function() {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(function() {
+                    const container = document.getElementById('particlesContainer');
+                    container.innerHTML = '';
+                    createParticles();
+                }, 250);
+            });
+            
+            // Orientation Change
+            window.addEventListener('orientationchange', function() {
+                setTimeout(() => {
+                    handleScrollAnimations();
+                    updateScrollProgress();
+                }, 300);
+            });
+        });
+        
+        // Performance Optimization
+        if ('IntersectionObserver' in window) {
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        if (img.dataset.src) {
+                            img.src = img.dataset.src;
+                            img.removeAttribute('data-src');
+                        }
+                        observer.unobserve(img);
+                    }
+                });
+            });
+            
+            document.querySelectorAll('img[data-src]').forEach(img => {
+                imageObserver.observe(img);
+            });
+        }
+    </script>
+</body>
+</html>
